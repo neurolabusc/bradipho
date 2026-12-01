@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/src/style.css" />
+  <link rel="icon" href="data:," />
+  <title>BraDiPho NiiVue viewer</title>
+</head>
+
+<body>
+  <!-- autocomplete="off" stops browsers restoring old control values on Back -->
+  <header>
+    <strong>BraDiPho</strong>
+    <fieldset id="hemisphere">
+      <legend>Hemisphere</legend>
+      <label><input autocomplete="off" type="radio" name="hemisphere" value="L" /> L</label>
+      <label><input autocomplete="off" type="radio" name="hemisphere" value="R" checked /> R</label>
+    </fieldset>
+    <label>Epoch <input autocomplete="off" id="epoch" type="range" min="0" step="1" value="0" /> <output id="epochName"></output></label>
+    <label>Detail
+      <select autocomplete="off" id="detail">
+        <option value="full">Full</option>
+        <option value="low">Reduced</option>
+      </select>
+    </label>
+    <label>Opacity <input autocomplete="off" id="opacity" type="range" min="0" max="1" step="0.1" value="1" /></label>
+    <label>Shader <select autocomplete="off" id="shader"></select></label>
+    <label>Backend
+      <select autocomplete="off" id="backend">
+        <option value="webgl2">WebGL2</option>
+        <option value="webgpu">WebGPU</option>
+      </select>
+    </label>
+    <label><input autocomplete="off" checked id="lightBackground" type="checkbox" /> Light background</label>
+    <button id="bench" title="Spin the view and report the frame rate">Benchmark</button>
+    <button id="aboutBtn">About</button>
+  </header>
+
+  <main>
+    <aside>
+      <label>Annotations <select autocomplete="off" id="labelSet"></select></label>
+      <label>Label opacity <input autocomplete="off" id="labelOpacity" type="range" min="0" max="1" step="0.1" value="0.7" /></label>
+      <button id="labelsAll">Show / hide all</button>
+      <div id="labels" class="toggles"></div>
+      <label>Tractography <select autocomplete="off" id="tractSet"></select></label>
+      <button id="bundlesAll">Show / hide all</button>
+      <div id="bundles" class="toggles"></div>
+    </aside>
+    <div id="view"><canvas id="gl"></canvas></div>
+  </main>
+
+  <footer id="status" role="status"></footer>
+
+  <dialog id="about">
+    <form method="dialog">
+      <h3>BraDiPho NiiVue viewer</h3>
+      <p>This work uses data from the BraDiPho (Brain Dissection Photogrammetry) dataset, © Fondazione Bruno Kessler
+        (FBK) and Azienda Sanitaria Universitaria Integrata del Trentino (ASUIT), licensed under
+        <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. The dataset is described in
+        Vavassori, Laura, et al. (2025), “Brain dissection photogrammetry: a tool for studying human white matter
+        connections integrating ex-vivo and in-vivo multimodal datasets,” <em>Nature Communications</em>,
+        <a href="https://doi.org/10.1038/s41467-025-64788-y">doi:10.1038/s41467-025-64788-y</a>.</p>
+      <p><strong>The data were changed:</strong> photo textures were averaged to vertex colors, meters converted to
+        millimeters, coordinates rounded to 1/256 mm, and annotation point clouds converted to vertex labels.
+        “Reduced” meshes are also simplified. Streamlines were
+        recovered from tube meshes and simplified to within 0.05 mm. The authors do not endorse this viewer.</p>
+      <p>See the <a href="https://github.com/neurolabusc/bradipho/blob/main/LICENSE.md">license</a> and
+        <a href="https://github.com/neurolabusc/bradipho/blob/main/THIRD_PARTY_NOTICES.md">third-party notices</a>.
+        Source data: <a href="https://bradipho.eu">bradipho.eu</a>. Rendering: <a href="https://niivue.com">NiiVue</a>.</p>
+      <button autofocus>Close</button>
+    </form>
+  </dialog>
+
+  <script type="module" src="/src/main.ts"></script>
+</body>
+
+</html>

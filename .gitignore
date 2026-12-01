@@ -53,3 +53,7 @@ dkms.conf
 
 # debug information files
 *.dwo
+
+node_modules/
+dist/
+.DS_Store
